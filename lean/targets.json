@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a6ad8bbda1dc2c30a5556e941b0c5b1b52dd7ecd67a90039abd12bc6a98461bc",
-      "source": {
-        "revision": "1b9388f4b6b0570727045466a577341ea24c530e",
-        "path": "README.md",
-        "sha256": "5469d5bdc76c76f59eccc4abc81b4982c25daea98f722a402642edd46c69587f",
-        "authors": [
-          "A. K. Shlëpkin"
-        ],
-        "locator": "ConjectureBench, kourovka-main-15-101, statement.text, lines 1 and 2 before the signature",
-        "prior_credit": "A. K. Shlëpkin posed Problem 15.101 in the Kourovka Notebook. Bespoke Labs supplies the ConjectureBench entry. Shunkov studied the case of an involution with finite centralizer."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a periodic group. Suppose there is an involution $t$ such that $C_G(t)$ is locally finite and has a Sylow $2$-subgroup of order two. Must $G$ be locally finite?",
@@ -35,7 +23,43 @@
           "title": "一个对合的中心化子何时能保证周期群局部有限？",
           "value": "即使对合的中心化子无限，能否只凭这一个对合的条件推出全群局部有限？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The same involution must satisfy both conditions. Its centralizer may be infinite. The Sylow subgroup lies in the centralizer. No conjugacy of Sylow subgroups in arbitrary infinite groups is assumed.",
+        "correspondence": {
+          "conclusion": "Every finite subset of G generates a finite subgroup.",
+          "correspondence": "The existential quantifier binds a nonidentity element squaring to one. Both occurrences of the singleton centralizer use this element. Sylow 2 is formed inside that centralizer. The last line applies local finiteness to the ambient group.",
+          "definitions": "The positive exponent can vary with the element. A finite subset generates its algebraic subgroup closure. Nat.card takes value zero on an infinite type, so a specified positive value enforces finiteness.",
+          "hypotheses": "Every element has finite order. A group is locally finite if each finite subset generates a finite subgroup. An involution has order exactly two. A Sylow $2$-subgroup of $C_G(t)$ is a subgroup maximal among its $2$-subgroups. Each element of a $2$-subgroup has order a power of two.",
+          "reviewer": "site-review-fpFgd4-58VGnCPpISyT3aeRX4l8wzBsSIpu7vYV8spE",
+          "scope": "One involution suffices. The maximal 2-subgroup must have exactly two elements.",
+          "source_statement": "Is a periodic group locally finite if it has an involution whose centralizer is\na locally finite group with Sylow 2-subgroup of order 2?"
+        },
+        "dependencies": "Mathlib Subgroup.centralizer, Subgroup.closure, Set.Finite, Finite, Nat.card and Sylow.",
+        "domains": "Abstract groups of arbitrary cardinality. Subgroup closure means generation by group operations.",
+        "evidence": {
+          "audit_sha256": "4f855d51c4e9375122e2fac6e7c2334b9386e00ce147338f1ebb032c311c0697",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d930290a0e0ef4f3250151cce4146cb3902801bd15a372e5ea8db54f8fc5ef47"
+        },
+        "nonvacuity": "In the symmetric group on three letters a transposition has a centralizer of order two. Taking a direct product with an infinite direct sum of cyclic groups of order three gives an infinite locally finite centralizer with the same Sylow 2-subgroup.",
+        "preparer": "site-publication-1b9388f4b6b0570727045466a577341ea24c530e",
+        "reviewer": "site-review-fpFgd4-58VGnCPpISyT3aeRX4l8wzBsSIpu7vYV8spE",
+        "source_sha256": "5469d5bdc76c76f59eccc4abc81b4982c25daea98f722a402642edd46c69587f",
+        "target_digest": "a6ad8bbda1dc2c30a5556e941b0c5b1b52dd7ecd67a90039abd12bc6a98461bc"
+      },
+      "source": {
+        "authors": [
+          "A. K. Shlëpkin"
+        ],
+        "locator": "ConjectureBench, kourovka-main-15-101, statement.text, lines 1 and 2 before the signature",
+        "path": "README.md",
+        "prior_credit": "A. K. Shlëpkin posed Problem 15.101 in the Kourovka Notebook. Bespoke Labs supplies the ConjectureBench entry. Shunkov studied the case of an involution with finite centralizer.",
+        "revision": "1b9388f4b6b0570727045466a577341ea24c530e",
+        "sha256": "5469d5bdc76c76f59eccc4abc81b4982c25daea98f722a402642edd46c69587f"
+      },
+      "state": "ready",
+      "target_digest": "a6ad8bbda1dc2c30a5556e941b0c5b1b52dd7ecd67a90039abd12bc6a98461bc"
     }
   }
 }
