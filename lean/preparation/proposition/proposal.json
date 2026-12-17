@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "periodic group",
+      "id": "periodic",
+      "lean_fragment": "∀ g : G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "locally finite",
+      "id": "finite",
+      "lean_fragment": "∀ S : Set G, S.Finite → Finite (Subgroup.closure S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an involution",
+      "id": "involution",
+      "lean_fragment": "t ≠ 1 ∧ t ^ 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "centralizer is\na locally finite group",
+      "id": "centralizer",
+      "lean_fragment": "locallyFiniteGroup (Subgroup.centralizer ({t} : Set G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sylow 2-subgroup of order 2",
+      "id": "sylow",
+      "lean_fragment": "∃ P : Sylow 2 (Subgroup.centralizer ({t} : Set G)), Nat.card P = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "periodic group locally finite",
+      "id": "whole",
+      "lean_fragment": "locallyFiniteGroup G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1b9388f4b6b0570727045466a577341ea24c530e",
+  "reading": {
+    "en": {
+      "contribution": "The question tests whether information about one involution can force local finiteness of the whole group even when its centralizer is infinite.",
+      "credit": "A. K. Shlëpkin posed Problem 15.101 in the Kourovka Notebook. Bespoke Labs supplies the ConjectureBench entry. Shunkov studied the case of an involution with finite centralizer.",
+      "motivation": "How much can one learn about a periodic group by examining the elements commuting with just one involution?",
+      "statement": "Let $G$ be a periodic group. Suppose there is an involution $t$ such that $C_G(t)$ is locally finite and has a Sylow $2$-subgroup of order two. Must $G$ be locally finite?",
+      "title": "Local finiteness from the centralizer of one involution in a periodic group"
+    },
+    "zh": {
+      "contribution": "即使对合的中心化子无限，能否只凭这一个对合的条件推出全群局部有限？",
+      "credit": "A. K. Shlëpkin 在《考罗夫卡笔记》中提出第 15.101 题。单题记录由 Bespoke Labs 的 ConjectureBench 提供。Shunkov 研究了对合的中心化子有限的情形。",
+      "motivation": "研究与某一个对合交换的元素，能知道整个周期群的哪些性质？",
+      "statement": "设 $G$ 为周期群。若存在对合 $t$，使 $C_G(t)$ 局部有限且有一个阶为二的 Sylow $2$ 子群，则 $G$ 是否必为局部有限群？",
+      "title": "一个对合的中心化子何时能保证周期群局部有限？"
+    }
+  },
+  "repository": "lean4human/L4H-20261217-140722-5824-InvolutionCentralizerSylowTwo",
+  "review_scope": {
+    "boundary_cases": "The same involution must satisfy both conditions. Its centralizer may be infinite. The Sylow subgroup lies in the centralizer. No conjugacy of Sylow subgroups in arbitrary infinite groups is assumed.",
+    "correspondence": {
+      "conclusion": "Every finite subset of G generates a finite subgroup.",
+      "correspondence": "The existential quantifier binds a nonidentity element squaring to one. Both occurrences of the singleton centralizer use this element. Sylow 2 is formed inside that centralizer. The last line applies local finiteness to the ambient group.",
+      "definitions": "The positive exponent can vary with the element. A finite subset generates its algebraic subgroup closure. Nat.card takes value zero on an infinite type, so a specified positive value enforces finiteness.",
+      "hypotheses": "Every element has finite order. A group is locally finite if each finite subset generates a finite subgroup. An involution has order exactly two. A Sylow $2$-subgroup of $C_G(t)$ is a subgroup maximal among its $2$-subgroups. Each element of a $2$-subgroup has order a power of two.",
+      "reviewer": "site-review-fpFgd4-58VGnCPpISyT3aeRX4l8wzBsSIpu7vYV8spE",
+      "scope": "One involution suffices. The maximal 2-subgroup must have exactly two elements.",
+      "source_statement": "Is a periodic group locally finite if it has an involution whose centralizer is\na locally finite group with Sylow 2-subgroup of order 2?"
+    },
+    "dependencies": "Mathlib Subgroup.centralizer, Subgroup.closure, Set.Finite, Finite, Nat.card and Sylow.",
+    "domains": "Abstract groups of arbitrary cardinality. Subgroup closure means generation by group operations.",
+    "nonvacuity": "In the symmetric group on three letters a transposition has a centralizer of order two. Taking a direct product with an infinite direct sum of cyclic groups of order three gives an infinite locally finite centralizer with the same Sylow 2-subgroup.",
+    "preparer": "site-publication-1b9388f4b6b0570727045466a577341ea24c530e",
+    "reviewer": "site-review-fpFgd4-58VGnCPpISyT3aeRX4l8wzBsSIpu7vYV8spE",
+    "source_sha256": "5469d5bdc76c76f59eccc4abc81b4982c25daea98f722a402642edd46c69587f",
+    "target_digest": "a6ad8bbda1dc2c30a5556e941b0c5b1b52dd7ecd67a90039abd12bc6a98461bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. K. Shlëpkin"
+    ],
+    "locator": "ConjectureBench, kourovka-main-15-101, statement.text, lines 1 and 2 before the signature",
+    "path": "README.md",
+    "prior_credit": "A. K. Shlëpkin posed Problem 15.101 in the Kourovka Notebook. Bespoke Labs supplies the ConjectureBench entry. Shunkov studied the case of an involution with finite centralizer.",
+    "revision": "1b9388f4b6b0570727045466a577341ea24c530e",
+    "sha256": "5469d5bdc76c76f59eccc4abc81b4982c25daea98f722a402642edd46c69587f"
+  },
+  "source_digest": "5469d5bdc76c76f59eccc4abc81b4982c25daea98f722a402642edd46c69587f",
+  "sources": {
+    "README.md": {
+      "sha256": "5469d5bdc76c76f59eccc4abc81b4982c25daea98f722a402642edd46c69587f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Sylow\nimport Mathlib.GroupTheory.Subgroup.Centralizer\n\ndef locallyFiniteGroup (G : Type*) [Group G] : Prop :=\n  ∀ S : Set G, S.Finite → Finite (Subgroup.closure S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type*) [Group G], (∀ g : G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) →\n    (∃ t : G, t ≠ 1 ∧ t ^ 2 = 1 ∧\n      locallyFiniteGroup (Subgroup.centralizer ({t} : Set G)) ∧\n      ∃ P : Sylow 2 (Subgroup.centralizer ({t} : Set G)), Nat.card P = 2) →\n    locallyFiniteGroup G",
+    "state": "preparing",
+    "target_digest": "a6ad8bbda1dc2c30a5556e941b0c5b1b52dd7ecd67a90039abd12bc6a98461bc"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "单位元可取一次幂，排除零次幂使条件不自动成立。",
+      "clause": "periodic",
+      "conclusion": "从周期性与特定对合的两个条件推导全群局部有限。",
+      "definitions": "一个元素有正整数幂等于单位元，当且仅当它有有限阶。",
+      "dependencies": "群的自然数幂和正性比较足以表达每个元素有限阶。",
+      "hypotheses": "不同元素可以选用不同的正整数，不要求有限幂指数。",
+      "nonvacuity": "二阶群以及其与奇素数阶群的直积都是周期群。",
+      "quantifiers": "任取环境群中元素，消去这个元素的正整数在选取元素之后量化。",
+      "scope_and_credit": "原题对环境群只要求周期性，没有假定它本身是二群。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集只生成单位子群，满足有限性，亦无须生成集非空。",
+      "clause": "finite",
+      "conclusion": "结论覆盖任意有限生成子群，没有统一的大小上界。",
+      "definitions": "由这个有限集生成的代数子群应当只有有限多个元素。",
+      "dependencies": "Set.Finite 检验生成集，Finite 检验 Subgroup.closure 对应类型。",
+      "hypotheses": "同一性质先应用于中心化子，然后在结论中应用于环境群。",
+      "nonvacuity": "无限多个三阶群的直和中任意有限集仅用有限多个坐标。",
+      "quantifiers": "遍历指定群的每一个有限子集，包括空集。",
+      "scope_and_credit": "原题允许无限的局部有限中心化子，Shunkov 条件更严格。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单位元的平方也是单位元，显式不等式正好将其排除。",
+      "clause": "involution",
+      "conclusion": "有一个合格的见证就足以触发关于整个群的结论。",
+      "definitions": "非单位元与平方为单位元合起来等价于阶恰为二。",
+      "dependencies": "自然数幂运算和群单位元同时使用环境群的实例。",
+      "hypotheses": "局部有限条件及极大二子群的限制必须针对同一个对合。",
+      "nonvacuity": "二阶循环群的生成元确实是一个满足前提的对合。",
+      "quantifiers": "对环境群只要求存在一个具有指定性质的元素。",
+      "scope_and_credit": "原题中的存在量词不能加强为针对所有对合的全称条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若对合在中心，中心化子就是全群，此时结论立即成立。",
+      "clause": "centralizer",
+      "conclusion": "从这个子群的性质推到整个群是题目所要求的论断。",
+      "definitions": "单点集的中心化子恰为与该对合交换的所有元素。",
+      "dependencies": "Subgroup.centralizer 使用单点集，由子群实例解释内部闭包。",
+      "hypotheses": "只假设中心化子局部有限，对它的元素个数没有上界。",
+      "nonvacuity": "二阶循环群与无限初等阿贝尔三群的直积给出无限见证。",
+      "quantifiers": "固定所选元素后，在其中心化子内遍历有限子集。",
+      "scope_and_credit": "Shunkov 的有限中心化子定理仅解决本条件中的一个特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无限类型的自然数基数为零，不能满足基数为二的等式。",
+      "clause": "sylow",
+      "conclusion": "该见证与局部有限性在同一中心化子中合取。",
+      "definitions": "极大性仅与包含它的二子群比较，群阶为二另行要求。",
+      "dependencies": "Lean 展开 Sylow 得到二群条件和按包含极大条件两个字段。",
+      "hypotheses": "自然数基数二属于选出的子群，不属于整个中心化子。",
+      "nonvacuity": "二阶与三阶循环群的直积中二阶直因子是极大二子群。",
+      "quantifiers": "在已选对合的中心化子内存在一个按包含极大的二子群。",
+      "scope_and_credit": "第十八章第九十六题的构造中新增交换对合使原二阶子群不极大。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无对合的奇数阶群不满足存在前件，不能构成反例。",
+      "clause": "whole",
+      "conclusion": "原题完整蕴含式保留，未把结论改为整个群有限。",
+      "definitions": "最终定义以环境群为参数，有限集不再局限于中心化子内。",
+      "dependencies": "编译核实最终的局部有限断言绑定在最外层群变量上。",
+      "hypotheses": "没有添加有限生成、唯一对合或有限中心化子的要求。",
+      "nonvacuity": "二阶群与无限多个三阶群的直和之直积同时满足所有前件。",
+      "quantifiers": "每个周期群若有一个对合同时满足两项限制，就应局部有限。",
+      "scope_and_credit": "第十五期原题署名与第730段一致。原题年份为二〇〇二年，引用的第五十二版修订于二〇二六年。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d930290a0e0ef4f3250151cce4146cb3902801bd15a372e5ea8db54f8fc5ef47",
+  "repository": "lean4human/L4H-20261217-140722-5824-InvolutionCentralizerSylowTwo",
+  "reviewer_operation": "site-review-fpFgd4-58VGnCPpISyT3aeRX4l8wzBsSIpu7vYV8spE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "目录的两行正文组成唯一问句，后接署名。第52版第652段标明第十五期与二〇〇二年，第730段题文保留了存在对合、该对合的中心化子局部有限以及其中存在二阶极大二子群的全部要求，结论指整个周期群。",
+  "source_digest": "5469d5bdc76c76f59eccc4abc81b4982c25daea98f722a402642edd46c69587f",
+  "target_id": "proposition"
+}
