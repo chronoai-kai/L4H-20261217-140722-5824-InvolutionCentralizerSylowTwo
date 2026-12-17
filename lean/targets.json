@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261217-140722-5824-InvolutionCentralizerSylowTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a6ad8bbda1dc2c30a5556e941b0c5b1b52dd7ecd67a90039abd12bc6a98461bc",
+      "source": {
+        "revision": "1b9388f4b6b0570727045466a577341ea24c530e",
+        "path": "README.md",
+        "sha256": "5469d5bdc76c76f59eccc4abc81b4982c25daea98f722a402642edd46c69587f",
+        "authors": [
+          "A. K. Shlëpkin"
+        ],
+        "locator": "ConjectureBench, kourovka-main-15-101, statement.text, lines 1 and 2 before the signature",
+        "prior_credit": "A. K. Shlëpkin posed Problem 15.101 in the Kourovka Notebook. Bespoke Labs supplies the ConjectureBench entry. Shunkov studied the case of an involution with finite centralizer."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a periodic group. Suppose there is an involution $t$ such that $C_G(t)$ is locally finite and has a Sylow $2$-subgroup of order two. Must $G$ be locally finite?",
+          "title": "Local finiteness from the centralizer of one involution in a periodic group",
+          "value": "The question tests whether information about one involution can force local finiteness of the whole group even when its centralizer is infinite."
+        },
+        "zh": {
+          "statement": "设 $G$ 为周期群。若存在对合 $t$，使 $C_G(t)$ 局部有限且有一个阶为二的 Sylow $2$ 子群，则 $G$ 是否必为局部有限群？",
+          "title": "一个对合的中心化子何时能保证周期群局部有限？",
+          "value": "即使对合的中心化子无限，能否只凭这一个对合的条件推出全群局部有限？"
+        }
+      }
+    }
+  }
 }
