@@ -294,9 +294,87 @@ theorem counterexample_descends_through_locally_finite_odd_kernel
     exact notLocal (locally_finite_of_kernel_and_target q
       (locallyFinite_of_embedding toKernel injective localN) localQ)
 
+
+private theorem marked_centralizer_restricts_to_subgroup
+    {G : Type*} [Group G] {t : G} (nonidentity : t ≠ 1) (square : t ^ 2 = 1)
+    (localC : locallyFiniteGroup (Subgroup.centralizer ({t} : Set G)))
+    (P : Sylow 2 (Subgroup.centralizer ({t} : Set G))) (cardP : Nat.card P = 2)
+    (H : Subgroup G) (ht : t ∈ H) :
+    let a : H := ⟨t, ht⟩
+    a ≠ 1 ∧ a ^ 2 = 1 ∧ locallyFiniteGroup (Subgroup.centralizer ({a} : Set H)) ∧
+      ∃ R : Sylow 2 (Subgroup.centralizer ({a} : Set H)), Nat.card R = 2 := by
+  let a : H := ⟨t, ht⟩
+  let C := Subgroup.centralizer ({t} : Set G)
+  let D := Subgroup.centralizer ({a} : Set H)
+  let f : D →* C := (H.subtype.comp D.subtype).codRestrict C (fun z =>
+    Subgroup.mem_centralizer_singleton_iff.mpr
+      (congrArg (fun y : H => (y : G)) (Subgroup.mem_centralizer_singleton_iff.mp z.property)))
+  have injective : Function.Injective f := fun _ _ h =>
+    Subtype.ext (Subtype.ext (congrArg (fun y : C => (y : G)) h))
+  have aNontrivial : a ≠ 1 := fun h => nonidentity (congrArg Subtype.val h)
+  have aSquare : a ^ 2 = 1 := Subtype.ext square
+  let aD : D := ⟨a, Subgroup.mem_centralizer_singleton_iff.mpr rfl⟩
+  let tC : C := ⟨t, Subgroup.mem_centralizer_singleton_iff.mpr rfl⟩
+  have tCentral : tC ∈ Subgroup.center C := by
+    apply Subgroup.mem_center_iff.mpr
+    intro g
+    exact Subtype.ext (Subgroup.mem_centralizer_singleton_iff.mp g.property)
+  have gen : (P : Subgroup C) = Subgroup.zpowers tC :=
+    sylow_two_eq_zpowers_of_central_involution tC tCentral
+      (fun h => nonidentity (congrArg Subtype.val h)) (Subtype.ext square) P cardP
+  let : (P : Subgroup C).Normal :=
+    Subgroup.normal_of_le_center (gen ▸ Subgroup.zpowers_le.mpr tCentral)
+  let R : Sylow 2 D := Classical.choice (Sylow.nonempty : Nonempty (Sylow 2 D))
+  obtain ⟨Q, comap⟩ := R.exists_comap_eq_of_injective (f := f) injective
+  have same : (P : Subgroup C) = (Q : Subgroup C) :=
+    (P.3 Q.isPGroup' (P.isPGroup'.le_sylow_of_normal Q)).symm
+  have image : (Subgroup.zpowers aD).map f = (P : Subgroup C) := by
+    rw [MonoidHom.map_zpowers, gen]
+    rfl
+  have pulled : (R : Subgroup D) = Subgroup.zpowers aD := by
+    rw [← comap, ← same, ← image, Subgroup.comap_map_eq_self_of_injective injective]
+  refine ⟨aNontrivial, aSquare, locallyFinite_of_embedding f injective localC, R, ?_⟩
+  rw [pulled, Nat.card_zpowers]
+  exact orderOf_eq_prime (Subtype.ext aSquare) (fun h => aNontrivial (congrArg Subtype.val h))
+
+universe u
+
+/-- The frozen problem is equivalent to its restriction to finitely generated groups. -/
+theorem wishpool_target_iff_finitely_generated : wishpool_target_prop.{u} ↔
+    ∀ (G : Type u) [Group G] [Group.FG G],
+      (∀ g : G, ∃ n : ℕ, 0 < n ∧ g ^ n = 1) →
+      (∃ t : G, t ≠ 1 ∧ t ^ 2 = 1 ∧
+        locallyFiniteGroup (Subgroup.centralizer ({t} : Set G)) ∧
+        ∃ P : Sylow 2 (Subgroup.centralizer ({t} : Set G)), Nat.card P = 2) →
+      locallyFiniteGroup G := by
+  constructor
+  · intro all G _ _ periodic marked
+    exact all G periodic marked
+  · intro finitelyGenerated G _ periodic marked S finiteS
+    obtain ⟨t, nonidentity, square, localC, P, cardP⟩ := marked
+    let H := Subgroup.closure (insert t S)
+    have ht : t ∈ H := Subgroup.subset_closure (Set.mem_insert _ _)
+    let : Group.FG H := (Group.fg_iff_subgroup_fg H).mpr
+      ((Subgroup.fg_iff H).mpr ⟨insert t S, rfl, finiteS.insert t⟩)
+    have periodicH (g : H) : ∃ n : ℕ, 0 < n ∧ g ^ n = 1 := by
+      obtain ⟨n, pos, power⟩ := periodic g.val
+      exact ⟨n, pos, Subtype.ext power⟩
+    have localH := finitelyGenerated H periodicH
+      ⟨⟨t, ht⟩, marked_centralizer_restricts_to_subgroup nonidentity square localC P cardP H ht⟩
+    obtain ⟨T, top, finiteT⟩ := Group.fg_iff.mp (inferInstance : Group.FG H)
+    have finiteTop := localH T finiteT
+    rw [top] at finiteTop
+    let : Finite (⊤ : Subgroup H) := finiteTop
+    let : Finite H := Finite.of_injective
+      (Subgroup.topEquiv (G := H)).symm (Subgroup.topEquiv (G := H)).symm.injective
+    have incl : Subgroup.closure S ≤ H := Subgroup.closure_mono (Set.subset_insert t S)
+    exact Finite.of_injective (Subgroup.inclusion incl) (Subgroup.inclusion_injective incl)
+
 end InvolutionCentralizer
 
 #print axioms InvolutionCentralizer.centralizer_involution_map_of_odd_order_kernel
 #print axioms InvolutionCentralizer.image_of_normal_sylow_two_of_odd_order_kernel
 #print axioms InvolutionCentralizer.marked_centralizer_descends_through_odd_order_kernel
 #print axioms InvolutionCentralizer.counterexample_descends_through_locally_finite_odd_kernel
+
+#print axioms InvolutionCentralizer.wishpool_target_iff_finitely_generated
