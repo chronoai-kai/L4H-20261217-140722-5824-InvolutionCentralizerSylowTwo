@@ -35,3 +35,13 @@ it is locally finite. Since it is finitely generated, it is finite.
 This proves local finiteness of the original group. The restricted
 statement itself remains open. The same Lean replay also checks the
 equivalence and reports only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Fixed points of an involutive automorphism
+
+Lean proves that fixed elements lift along an equivariant surjection when each kernel element has finite odd order and the source automorphism $\alpha$ satisfies $\alpha^2=1$. For a lift $u$ of a fixed element, $v=u^{-1}\alpha(u)$ lies in the kernel and satisfies $\alpha(v)=v^{-1}$. If $v^{2k+1}=1$, then $w=v^{k+1}$ satisfies $w^2=v$ and $\alpha(w)=w^{-1}$. Thus $uw$ is a fixed lift. The induced fixed subgroup is a homomorphic image, so it is locally finite whenever the source fixed subgroup is locally finite.
+
+For negation on the additive group $\mathbb Z/6\mathbb Z$ with quotient modulo two, the fixed class of 1 has the lift 1, which negation moves. Its displacement is 4 modulo six. Doubling 2 gives that displacement. Adding 2 to the lift gives 3, which negation fixes.
+
+This checks the fixed-point lifting step in the written reduction to finitely generated groups of odd element orders. The remaining reductions and the existence of a counterexample remain open in Lean. [Written reduction by AlyciaBHZ](https://github.com/lean4human/L4H-20261217-140722-5824-InvolutionCentralizerSylowTwo/issues/2#issuecomment-7876303228)
+
+After compiling the frozen target, replay `lean --trust=0 -DwarningAsError=true OddKernelFixedPoints.lean` with the pinned Mathlib workspace. The axiom audit reports propositional extensionality and quotient soundness, with classical choice also used for passage of local finiteness to the image. The original addition is licensed under CC BY 4.0.
