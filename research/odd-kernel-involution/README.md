@@ -45,3 +45,11 @@ For negation on the additive group $\mathbb Z/6\mathbb Z$ with quotient modulo t
 This checks the fixed-point lifting step in the written reduction to finitely generated groups of odd element orders. The remaining reductions and the existence of a counterexample remain open in Lean. [Written reduction by AlyciaBHZ](https://github.com/lean4human/L4H-20261217-140722-5824-InvolutionCentralizerSylowTwo/issues/2#issuecomment-7876303228)
 
 After compiling the frozen target, replay `lean --trust=0 -DwarningAsError=true OddKernelFixedPoints.lean` with the pinned Mathlib workspace. The axiom audit reports propositional extensionality and quotient soundness, with classical choice also used for passage of local finiteness to the image. The original addition is licensed under CC BY 4.0.
+
+## A normal subgroup disjoint from its involutive image
+
+Let $L$ be normal in $G$, and let $\alpha$ be an automorphism of $G$ whose square is the identity. If $L\cap\alpha(L)=1$, normality puts every commutator between $L$ and $\alpha(L)$ in their intersection. The two subgroups therefore commute elementwise. The map $x\mapsto x\alpha(x)$ is a homomorphism into the fixed subgroup since applying $\alpha$ exchanges the commuting factors. A kernel element satisfies $x=\alpha(x)^{-1}$, so it belongs to the trivial intersection. Thus the map is injective.
+
+Lean verifies this embedding and its consequence that $L$ is locally finite if the fixed subgroup is locally finite. This formalizes the diagonal map in the ordinary just-infiniteness step of the written reduction. [AlyciaBHZ’s reduction, checked 2026-12-22](https://github.com/lean4human/L4H-20261217-140722-5824-InvolutionCentralizerSylowTwo/issues/2#issuecomment-7876303228)
+
+With the same Lean 4.35.0 and Mathlib pins, compile `OddKernelFixedPoints.lean` to an `.olean` on the Lean search path, then run `lean --trust=0 -DwarningAsError=true DisjointNormalFixedPoints.lean`. The two declarations use propositional extensionality, classical choice and quotient soundness. The original addition is licensed under CC BY 4.0.
